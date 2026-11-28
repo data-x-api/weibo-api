@@ -2,13 +2,13 @@
 
 **微博数据 API · 微博搜索 · 微博评论采集 · 微博热搜榜 · 微博用户主页**
 
-这个仓库是 [DataXAPI](https://dataxapi.com/zh/?ref=gh-weibo-api) 的微博接口说明和能直接跑的脚本：13 个接口，一把 Key，按次付费，$0.002 起，**出错不收费**。不用登录平台账号，不用 Cookie，不开浏览器。
+这个仓库是 [DataXAPI](https://dataxapi.com/zh/?ref=gh-weibo-api) 的微博接口说明和能直接跑的脚本：14 个接口，一把 Key，按次付费，$0.002 起，**出错不收费**。不用登录平台账号，不用 Cookie，不开浏览器。
 
 [免费拿 Key：试用最多 333 次，不用绑卡](https://dataxapi.com/zh/signin/?button=gh-weibo-api) · [全部接口文档](https://dataxapi.com/zh/apis/?ref=gh-weibo-api) · [接进 AI（MCP）](#接进-aimcp) · [English](#english)
 
 最低充 $10，余额不过期；支持支付宝、微信支付和银行卡。
 
-## 全部 13 个接口
+## 全部 14 个接口
 
 ### 内容
 
@@ -41,6 +41,12 @@
 | [微博用户资料](https://dataxapi.com/zh/apis/weibo/users/get/?ref=gh-weibo-api) | 按用户编号取微博用户资料：昵称、简介、头像、是否认证和认证说明、粉丝数、关注数、微博数，主页上的转评赞总数、获赞总数，性别和地区。 | $0.002 一次 | `weibo.users.get` |
 | [微博用户微博](https://dataxapi.com/zh/apis/weibo/users/posts/list/?ref=gh-weibo-api) | 按用户编号取一页该用户主页上的微博（原创和转发），新的在前：正文（长微博在这里是截短的）、点赞、评论、转发数、视频播放数、图片、话题、IP 属地、是否置顶。 | $0.002 一次 | `weibo.users.posts.list` |
 | [微博用户搜索](https://dataxapi.com/zh/apis/weibo/users/search/?ref=gh-weibo-api) | 按搜索词取一页微博用户：编号、昵称、头像、主页链接。 | $0.002 一次 | `weibo.users.search` |
+
+### 话题
+
+| 接口 | 拿到什么 | 价格 | 编号 |
+|---|---|---|---|
+| [微博话题搜索](https://dataxapi.com/zh/apis/weibo/topics/search/?ref=gh-weibo-api) | 按搜索词取一页微博话题：话题名、话题页链接、简介、阅读数、讨论数、封面。 | $0.002 一次 | `weibo.topics.search` |
 
 ### 备用版：原接口取不到时改调
 
@@ -164,4 +170,4 @@ No platform account, cookie or QR login. Paid per call from $0.002; errors are n
 
 MIT
 
-<sub>接口和价格取自 DataXAPI 的目录 0264e2d6dd4ff743、价格版本 23；以 [dataxapi.com/zh/apis](https://dataxapi.com/zh/apis/?ref=gh-weibo-api) 为准。</sub>
+<sub>接口和价格取自 DataXAPI 的目录 830e89056c23be6e、价格版本 40；以 [dataxapi.com/zh/apis](https://dataxapi.com/zh/apis/?ref=gh-weibo-api) 为准。</sub>
