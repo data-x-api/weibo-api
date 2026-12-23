@@ -2,13 +2,13 @@
 
 **微博数据 API · 微博搜索 · 微博评论采集 · 微博热搜榜 · 微博用户主页**
 
-这个仓库是 [DataXAPI](https://dataxapi.com/zh/?ref=gh-weibo-api) 的微博接口说明和能直接跑的脚本：16 个接口，一把 Key，按次付费，$0.002 起，**出错不收费**。不用登录平台账号，不用 Cookie，不开浏览器。
+这个仓库是 [DataXAPI](https://dataxapi.com/zh/?ref=gh-weibo-api) 的微博接口说明和能直接跑的脚本：17 个接口，一把 Key，按次付费，$0.002 起，**出错不收费**。不用登录平台账号，不用 Cookie，不开浏览器。
 
 [免费拿 Key：试用最多 333 次，不用绑卡](https://dataxapi.com/zh/signin/?button=gh-weibo-api) · [全部接口文档](https://dataxapi.com/zh/apis/?ref=gh-weibo-api) · [接进 AI（MCP）](#接进-aimcp) · [English](#english)
 
 最低充 $10，余额不过期；支持支付宝、微信支付和银行卡。
 
-## 全部 16 个接口
+## 全部 17 个接口
 
 ### 内容
 
@@ -49,6 +49,12 @@
 | 接口 | 拿到什么 | 价格 | 编号 |
 |---|---|---|---|
 | [微博话题搜索](https://dataxapi.com/zh/apis/weibo/topics/search/?ref=gh-weibo-api) | 按搜索词取一页微博话题：话题名、话题页链接、简介、阅读数、讨论数、封面。 | $0.002 一次 | `weibo.topics.search` |
+
+### ai_search
+
+| 接口 | 拿到什么 | 价格 | 编号 |
+|---|---|---|---|
+| [微博智搜回答与视频](https://dataxapi.com/zh/apis/weibo/ai_search/get/?ref=gh-weibo-api) | 取微博智搜的回答、引用来源和相关视频，查看推荐了哪些内容。可选整屏截图或仅提到品牌时截图。 | $0.02292 一次 | `weibo.ai_search.get` |
 
 ### 备用版：原接口取不到时改调
 
@@ -172,4 +178,4 @@ No platform account, cookie or QR login. Paid per call from $0.002; errors are n
 
 MIT
 
-<sub>接口和价格取自 DataXAPI 的目录 ade5a521af1ab953、价格版本 118；以 [dataxapi.com/zh/apis](https://dataxapi.com/zh/apis/?ref=gh-weibo-api) 为准。</sub>
+<sub>接口和价格取自 DataXAPI 的目录 973ccc0e2a65106f、价格版本 120；以 [dataxapi.com/zh/apis](https://dataxapi.com/zh/apis/?ref=gh-weibo-api) 为准。</sub>
