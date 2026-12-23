@@ -170,12 +170,135 @@ Cursor、Cherry Studio、WorkBuddy 等支持远程 MCP 的客户端：
 
 ## English
 
-Weibo API: post search, posts, comments, hot search list and users, through one key, paid per call.
+The Weibo API from DataXAPI searches Weibo posts by keyword or date and reads posts, comments, reposts, likers, accounts and the hot search board as JSON. There are 17 endpoints from $0.002 a call, and you need no Weibo account, app review or cookie. Errors are not charged.
 
-No platform account, cookie or QR login. Paid per call from $0.002; errors are not charged. Free trial: up to 333 calls, no card. [Get a key](https://dataxapi.com/signin/?button=gh-weibo-api) · [All endpoints](https://dataxapi.com/apis/?ref=gh-weibo-api) · MCP: `https://api.dataxapi.com/mcp`.
+[Get a key](https://dataxapi.com/signin/?button=gh-weibo-api) (free trial of up to 333 calls, no card) · [All endpoints](https://dataxapi.com/apis/?ref=gh-weibo-api) · [Prices](https://dataxapi.com/prices.json?ref=gh-weibo-api)
+
+### All 17 endpoints
+
+#### Posts
+
+| Endpoint | What you get | Price | ID |
+|---|---|---|---|
+| [Weibo realtime search](https://dataxapi.com/apis/weibo/posts/search/?ref=gh-weibo-api) | Get a page of Weibo posts for search terms, newest first: text (a long post is cut short here), author and follower count, likes, comments, reposts, video plays, pictures, topics. | $0.002 a call | `weibo.posts.search` |
+| [Weibo post comments](https://dataxapi.com/apis/weibo/posts/comments/list/?ref=gh-weibo-api) | Get a page of comments on a Weibo post by post ID: text, commenter, likes, reply count, time posted, IP location. | $0.002 a call | `weibo.posts.comments.list` |
+| [Weibo post detail](https://dataxapi.com/apis/weibo/posts/get/?ref=gh-weibo-api) | Get one Weibo post by ID: the whole text (of a long post too), author, likes, comments, reposts, reads (plays on a video post), pictures, topics, IP location. | $0.002 a call | `weibo.posts.get` |
+| [Weibo video transcript (video to text)](https://dataxapi.com/apis/weibo/posts/transcript/get/?ref=gh-weibo-api) | Give a Weibo video post's link, share text or ID and get what is said in its video: the whole text, each sentence with its start and end time, and ready SRT subtitles, with the post's text, author and length; speakers can be told apart. Charged a call, plus by the minute of video when its speech is recognised. A video of up to 5 minutes comes back as text; one over 5 minutes and up to 2 hours is answered at once with a job: call again with it a little later for the text, charged by its actual minutes and only when the text is delivered. | $0.002 a call, plus $0.0038 a minute of video | `weibo.posts.transcript.get` |
+| [Weibo post likers](https://dataxapi.com/apis/weibo/posts/likers/list/?ref=gh-weibo-api) | Get the accounts that most recently liked a Weibo post by post ID, about 50 at a time: name, bio, avatar, verification and its kind, follower and following counts, number of posts, the gender and region their profiles give. | $0.002 a call | `weibo.posts.likers.list` |
+| [Weibo post reposts](https://dataxapi.com/apis/weibo/posts/reposts/list/?ref=gh-weibo-api) | Get a page of the reposts of a Weibo post by ID or link, newest first: who reposted it, what they said, when and from where, the reposter's followers and verification, the repost's own reposts, comments and likes, and which repost it was made from (enough to draw how the post spread). | $0.002 a call | `weibo.posts.reposts.list` |
+| [Weibo search by date](https://dataxapi.com/apis/weibo/posts/timerange/search/?ref=gh-weibo-api) | Search Weibo by keyword within a start and end time, any span since 2018: text (long posts in full), author, time, likes, comments, reposts, pictures and topics. Newest or most popular first. | $0.03 a call | `weibo.posts.timerange.search` |
+| [Weibo video and image downloader](https://dataxapi.com/apis/weibo/posts/media/get/?ref=gh-weibo-api) | Give a Weibo post by ID, link or share text and get its video in each quality the platform has (up to 4K where there is one, each with width, height, bit rate, size, whether it is watermarked and when it expires) and its cover, or each picture at its largest size. Video and picture posts only: a text post is answered as having no files. The addresses need no headers; once they expire, another call gives new ones. | $0.002 a call | `weibo.posts.media.get` |
+
+#### Accounts
+
+| Endpoint | What you get | Price | ID |
+|---|---|---|---|
+| [Weibo user followers](https://dataxapi.com/apis/weibo/users/followers/list/?ref=gh-weibo-api) | Get a page of the accounts following a Weibo user, 20 a page: name, bio, avatar, verification and its kind, follower and following counts, number of posts, when the account was opened, the gender and region their profiles give. | $0.002 a call | `weibo.users.followers.list` |
+| [Weibo user profile](https://dataxapi.com/apis/weibo/users/get/?ref=gh-weibo-api) | Get a Weibo user's profile by user ID: name, bio, avatar, verification, follower and following counts, number of posts. It also gives what the verification says, the profile's totals of reposts, comments and likes, gender and region. | $0.002 a call | `weibo.users.get` |
+| [Weibo user posts](https://dataxapi.com/apis/weibo/users/posts/list/?ref=gh-weibo-api) | Get a page of the posts on a Weibo user's profile (their own and their reposts) by user ID, newest first: text (a long post is cut short here), likes, comments, reposts, video plays, pictures, topics, IP location, whether pinned. | $0.002 a call | `weibo.users.posts.list` |
+| [Weibo user search](https://dataxapi.com/apis/weibo/users/search/?ref=gh-weibo-api) | Get a page of Weibo users for search terms: ID, name, avatar, profile link. | $0.002 a call | `weibo.users.search` |
+
+#### Comments
+
+| Endpoint | What you get | Price | ID |
+|---|---|---|---|
+| [Weibo comment replies](https://dataxapi.com/apis/weibo/comments/replies/list/?ref=gh-weibo-api) | Get a page of replies to a Weibo comment by comment ID: text, replier, likes, what it answers, time posted, IP location. | $0.002 a call | `weibo.comments.replies.list` |
+
+#### Trends and hot lists
+
+| Endpoint | What you get | Price | ID |
+|---|---|---|---|
+| [Weibo hot search board](https://dataxapi.com/apis/weibo/trends/list/?ref=gh-weibo-api) | Get Weibo's current hot search list, 50 terms, with rank, heat and label (new, hot and the like). | $0.002 a call | `weibo.trends.list` |
+
+#### Topics
+
+| Endpoint | What you get | Price | ID |
+|---|---|---|---|
+| [Weibo topic search](https://dataxapi.com/apis/weibo/topics/search/?ref=gh-weibo-api) | Search Weibo topics by terms, a page at a time: the topic's name, its page, what it is about, reads, discussions and cover. | $0.002 a call | `weibo.topics.search` |
+
+#### AI search
+
+| Endpoint | What you get | Price | ID |
+|---|---|---|---|
+| [Weibo AI Search answers and videos](https://dataxapi.com/apis/weibo/ai_search/get/?ref=gh-weibo-api) | See which videos Weibo AI Search recommends alongside the answer and its sources. Options include full or mention-only screenshots. | From $0.02292, at most $0.04584 with every option | `weibo.ai_search.get` |
+
+#### Backup versions of the endpoints above
+
+| Endpoint | What you get | Price | ID |
+|---|---|---|---|
+| [Weibo hot search board (backup)](https://dataxapi.com/apis/weibo/backup/trends/list/?ref=gh-weibo-api) | The backup of the Weibo hot search board, to call when the original cannot serve: the same parameters and result, at a higher price. | $0.03 a call | `weibo.backup.trends.list` |
+
+### Quick start
+
+[Create a key](https://dataxapi.com/signin/?button=gh-weibo-api), then:
+
+```bash
+export DATAXAPI_API_KEY=dx_...
+curl -G "https://api.dataxapi.com/v1/weibo/posts/search" \
+  -H "Authorization: Bearer $DATAXAPI_API_KEY" \
+  --data-urlencode 'query=新能源汽车'
+```
+
+The same call in Python:
+
+```python
+# pip install dataxapi
+from dataxapi import DataXAPI
+
+dx = DataXAPI()  # reads DATAXAPI_API_KEY
+result = dx.weibo.posts.search(query="新能源汽车")
+print(result["data"])
+```
+
+Every endpoint answers in one shape: a list in `data.items` or one object in `data.item`, the next page in `page.next_cursor`, what the call cost in `meta.billing.amount`. A field the platform does not give is `null` and named in `meta.unavailable`.
+
+### Use it in Claude, Cursor or ChatGPT (MCP)
+
+Claude Code:
+
+```bash
+claude mcp add --transport http --scope user dataxapi https://api.dataxapi.com/mcp --header "Authorization: Bearer $DATAXAPI_API_KEY"
+```
+
+Cursor, in `~/.cursor/mcp.json`:
+
+```json
+{
+  "mcpServers": {
+    "dataxapi": {
+      "url": "https://api.dataxapi.com/mcp",
+      "headers": {
+        "Authorization": "Bearer dx_..."
+      }
+    }
+  }
+}
+```
+
+ChatGPT and Claude on the web or desktop: add a custom connector with the address `https://api.dataxapi.com/mcp` and sign in to DataXAPI when asked. No key to paste.
+
+Then ask in plain words, for example: "What is on the Weibo hot search board now, and what are people saying about the first entry?" Your AI can look up endpoints and prices free before it spends anything.
+
+### Questions
+
+**Do I need a Weibo account?**
+
+No. One DataXAPI key is all you need. You sign up with an email address or a Google account.
+
+**Am I charged when a call fails?**
+
+No, errors are not charged. `meta.billing.amount` in each answer is what that call cost, in US dollars.
+
+**How do I get the next page?**
+
+Where an answer has a `page.next_cursor`, send it back as `cursor` with the same parameters. Each page is a call of its own.
+
+**How is this different from the Weibo open platform?**
+
+The [open platform](https://open.weibo.com/wiki/%E5%BE%AE%E5%8D%9AAPI) lists reads about the user who authorises your app: the posts they published, and [only their own comments](https://open.weibo.com/wiki/2/comments/show). DataXAPI reads public posts by keyword, any post's comments and any account's posts.
 
 ## License
 
 MIT
 
-<sub>接口和价格取自 DataXAPI 的目录 2fc4129fe827083f、价格版本 121；以 [dataxapi.com/zh/apis](https://dataxapi.com/zh/apis/?ref=gh-weibo-api) 为准。</sub>
+<sub>接口和价格取自 DataXAPI 的目录 903644e396e7436a、价格版本 131；以 [dataxapi.com/zh/apis](https://dataxapi.com/zh/apis/?ref=gh-weibo-api) 为准。</sub>
