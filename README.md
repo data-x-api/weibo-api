@@ -125,6 +125,10 @@ curl -G "https://api.dataxapi.com/v1/weibo/posts/search" \
 |---|---|---|
 | [quickstart.py](examples/quickstart.py) | 取几页结果，存成 CSV | `cd examples && python3 quickstart.py 新能源汽车` |
 
+更完整的小工具：
+
+- [data-x-api/social-media-monitor](https://github.com/data-x-api/social-media-monitor)：每天自动盯微博账号、关键词和单条微博，有新的、涨得快的推到飞书、企业微信、钉钉、Slack、Discord
+
 ## 接进 AI（MCP）
 
 Claude Code：
@@ -252,6 +256,8 @@ print(result["data"])
 
 Every endpoint answers in one shape: a list in `data.items` or one object in `data.item`, the next page in `page.next_cursor`, what the call cost in `meta.billing.amount`. A field the platform does not give is `null` and named in `meta.unavailable`.
 
+To watch accounts, keywords and posts on Weibo every day without code, use [social-media-monitor](https://github.com/data-x-api/social-media-monitor): it reports what is new and what is growing fast, and posts it to Slack or Discord.
+
 ### Use it in Claude, Cursor or ChatGPT (MCP)
 
 Claude Code:
@@ -301,4 +307,4 @@ The [open platform](https://open.weibo.com/wiki/%E5%BE%AE%E5%8D%9AAPI) lists rea
 
 MIT
 
-<sub>接口和价格取自 DataXAPI 的目录 3e91a9267e4d952f、价格版本 133；以 [dataxapi.com/zh/apis](https://dataxapi.com/zh/apis/?ref=gh-weibo-api) 为准。</sub>
+<sub>接口和价格取自 DataXAPI 的目录 6fe256b9abc5a2c7、价格版本 147；以 [dataxapi.com/zh/apis](https://dataxapi.com/zh/apis/?ref=gh-weibo-api) 为准。</sub>
