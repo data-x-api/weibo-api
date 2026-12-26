@@ -116,37 +116,37 @@ Cursor、Cherry Studio、WorkBuddy 等支持远程 MCP 的客户端：
 
 ### 微博数据接口哪里有？帖子、评论、热搜怎么取
 
-微博开放平台的读取接口围绕授权用户，评论接口只返回授权用户的评论；要搜公开微博、读任一微博的评论和点赞、任一账号的微博和粉丝、热搜榜，用第三方数据接口。DataXAPI 有十几个微博接口，每次 $0.002 起。
+微博开放平台的读取接口围绕授权用户，评论接口只返回授权用户的评论；要搜公开微博、读任一微博的评论和点赞、任一账号的微博和粉丝、热搜榜，用第三方数据接口。DataXAPI 有十几个微博接口，每次 $0.002 起。试用金 $0.1，按所选接口单价扣费，失败不收费。
 
 完整说明：https://dataxapi.com/zh/answers/weibo-data-apis/?ref=gh-weibo-api
 
 ### 微博爬虫被封之后怎么办
 
-不再自己爬，还有 2 条路：微博开放平台的商业数据 API，面向企业接入者，部分收费；或者按次计费的数据接口，比如 weibo.posts.search，一页约 10 条，$0.002。后者用 weibo.posts.comments.list 取评论，一页约 20 条，价钱一样，一把 Key，不用你的账号和 Cookie。
+不再自己爬，还有 2 条路：微博开放平台的商业数据 API，面向企业接入者，部分收费；或者按次计费的数据接口，比如 weibo.posts.search，一页约 10 条，$0.002。后者用 weibo.posts.comments.list 取评论，一页约 20 条，价钱一样，一把 Key，不用你的账号和 Cookie。DataXAPI 有十几个微博接口，一次 $0.002 起，失败不收费。试用金 $0.1，能调几次取决于接口单价。
 
 完整说明：https://dataxapi.com/zh/answers/weibo-scraper-blocked/?ref=gh-weibo-api
 
 ### 写论文要采集微博评论、小红书笔记，不会写代码怎么办？
 
-让 AI 替你调接口、整理成表。把 DataXAPI 接进 Claude 或 Cursor，说“把这条微博下的评论导出成表格”，它一页页取、写成 CSV。微博评论一页 $0.002（约 20 条），小红书笔记搜索一页 $0.02。
+让 AI 替你调接口、整理成表。把 DataXAPI 接进 Claude 或 Cursor，说“把这条微博下的评论导出成表格”，它一页页取、写成 CSV。微博评论一页 $0.002（约 20 条），小红书笔记搜索一页 $0.02。试用金 $0.1，按所选接口单价扣费，失败不收费。
 
 完整说明：https://dataxapi.com/zh/answers/social-media-data-for-thesis-research/?ref=gh-weibo-api
 
 ### 微博 432 错误是什么意思
 
-432 是用户反馈的微博移动端接口（m.weibo.cn）返回的 HTTP 状态码，显示为 432 Client Error。我们没有查到微博的公开说明；weibo-crawler 的作者认为是被暂时限制，或者是 Cookie 的问题。用数据接口不用处理它：账号的微博一页 $0.002，不用你的 Cookie。
+432 是用户反馈的微博移动端接口（m.weibo.cn）返回的 HTTP 状态码，显示为 432 Client Error。我们没有查到微博的公开说明；weibo-crawler 的作者认为是被暂时限制，或者是 Cookie 的问题。用数据接口不用处理它：账号的微博一页 $0.002，不用你的 Cookie。DataXAPI 有十几个微博接口，一次 $0.002 起，失败不收费。试用金 $0.1，能调几次取决于接口单价。
 
 完整说明：https://dataxapi.com/zh/answers/weibo-432-client-error/?ref=gh-weibo-api
 
 ### 微博视频的播放量怎么用 API 取？
 
-1 个字段：metrics.views 在原创视频微博上就是播放（观看）次数，微博详情 weibo.posts.get、用户微博列表和微博搜索都有，$0.002 一次；转发别人视频的微博为 null，那个数是原视频的。
+1 个字段：metrics.views 在原创视频微博上就是播放（观看）次数，微博详情 weibo.posts.get、用户微博列表和微博搜索都有，$0.002 一次；转发别人视频的微博为 null，那个数是原视频的。DataXAPI 有十几个微博接口，一次 $0.002 起，失败不收费。试用金 $0.1，能调几次取决于接口单价。
 
 完整说明：https://dataxapi.com/zh/answers/weibo-video-play-count/?ref=gh-weibo-api
 
 ### 微博 MCP：在 Claude、Cursor 里查微博和热搜
 
-DataXAPI 的 MCP 服务里有十几个微博接口：实时搜索、微博全文、评论和回复、点赞用户、账号和粉丝、热搜榜。接进 Claude、Cursor 或 ChatGPT 后用一句话查，每次 $0.002，不用你的微博账号。
+DataXAPI 的 MCP 服务里有十几个微博接口：实时搜索、微博全文、评论和回复、点赞用户、账号和粉丝、热搜榜。接进 Claude、Cursor 或 ChatGPT 后用一句话查，每次 $0.002，不用你的微博账号。试用金 $0.1，按所选接口单价扣费，失败不收费。
 
 完整说明：https://dataxapi.com/zh/answers/weibo-mcp/?ref=gh-weibo-api
 
@@ -179,4 +179,4 @@ DataXAPI 的 MCP 服务里有十几个微博接口：实时搜索、微博全文
 
 MIT
 
-<sub>接口和价格取自 DataXAPI 的目录 2ab257e9aaf88344、价格版本 161；以 [dataxapi.com/zh/apis](https://dataxapi.com/zh/apis/?ref=gh-weibo-api) 为准。</sub>
+<sub>接口和价格取自 DataXAPI 的目录 bcc5f20474afd972、价格版本 169；以 [dataxapi.com/zh/apis](https://dataxapi.com/zh/apis/?ref=gh-weibo-api) 为准。</sub>

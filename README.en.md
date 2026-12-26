@@ -120,25 +120,25 @@ The [open platform](https://open.weibo.com/wiki/%E5%BE%AE%E5%8D%9AAPI) lists rea
 
 ### My Weibo scraper got blocked: what now?
 
-2 routes need no scraper: Weibo's own business data API, for companies and partly paid, or a per-call data API such as weibo.posts.search, about 10 posts a page at $0.002. On the second, weibo.posts.comments.list gives about 20 comments a page at the same price, with one key and no account or cookie of yours.
+2 routes need no scraper: Weibo's own business data API, for companies and partly paid, or a per-call data API such as weibo.posts.search, about 10 posts a page at $0.002. On the second, weibo.posts.comments.list gives about 20 comments a page at the same price, with one key and no account or cookie of yours. DataXAPI reads Weibo with 10+ endpoints, from $0.002 a call; failed calls are free. Trial credit: $0.1, charged at each endpoint’s price.
 
 The whole answer: https://dataxapi.com/answers/weibo-scraper-blocked/?ref=gh-weibo-api
 
 ### Weibo MCP server for Claude and Cursor
 
-DataXAPI's MCP server has 10+ Weibo endpoints: live search, whole posts, comments and replies, likers, accounts and followers, and the hot search list. In Claude, Cursor or ChatGPT you ask in a sentence at $0.002 a call, with no Weibo account of yours.
+DataXAPI's MCP server has 10+ Weibo endpoints: live search, whole posts, comments and replies, likers, accounts and followers, and the hot search list. In Claude, Cursor or ChatGPT you ask in a sentence at $0.002 a call, with no Weibo account of yours. The $0.1 trial credit is spent at each endpoint’s price. Failed calls are free.
 
 The whole answer: https://dataxapi.com/answers/weibo-mcp/?ref=gh-weibo-api
 
 ### Collecting Weibo comments and Xiaohongshu notes for a thesis, without coding
 
-Have an AI call the API and make the table. Connect DataXAPI to Claude or Cursor and say “export the comments under this Weibo post to a spreadsheet”; it fetches page by page and writes a CSV. A page of Weibo comments is $0.002 (about 20), a page of Xiaohongshu note search $0.02.
+Have an AI call the API and make the table. Connect DataXAPI to Claude or Cursor and say “export the comments under this Weibo post to a spreadsheet”; it fetches page by page and writes a CSV. A page of Weibo comments is $0.002 (about 20), a page of Xiaohongshu note search $0.02. The $0.1 trial credit is spent at each endpoint’s price. Failed calls are free.
 
 The whole answer: https://dataxapi.com/answers/social-media-data-for-thesis-research/?ref=gh-weibo-api
 
 ### Brand monitoring on Chinese social media: Weibo, Douyin, Xiaohongshu
 
-Four steps, on one key for all 3 platforms: search Weibo, Douyin and Xiaohongshu for your brand terms on a schedule; pick out the posts with the most engagement; read their comments for what people say; raise an alert when something moves. With DataXAPI, 10 brand terms checked daily on all three come to $12.6 a month.
+Four steps, on one key for all 3 platforms: search Weibo, Douyin and Xiaohongshu for your brand terms on a schedule; pick out the posts with the most engagement; read their comments for what people say; raise an alert when something moves. With DataXAPI, 10 brand terms checked daily on all three come to $12.6 a month. The $0.1 trial credit is spent at each endpoint’s price. Failed calls are free.
 
 The whole answer: https://dataxapi.com/answers/chinese-social-media-brand-monitoring/?ref=gh-weibo-api
 
@@ -163,4 +163,4 @@ Where an answer has a `page.next_cursor`, send it back as `cursor` with the same
 
 MIT
 
-<sub>Endpoints and prices from the DataXAPI catalog 2ab257e9aaf88344, price book 161; [dataxapi.com/apis](https://dataxapi.com/apis/?ref=gh-weibo-api) has the current ones.</sub>
+<sub>Endpoints and prices from the DataXAPI catalog bcc5f20474afd972, price book 169; [dataxapi.com/apis](https://dataxapi.com/apis/?ref=gh-weibo-api) has the current ones.</sub>
