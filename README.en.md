@@ -2,7 +2,7 @@
 
 English | [简体中文](README.md)
 
-The Weibo API from DataXAPI searches Weibo posts by keyword or date and reads posts, comments, reposts, likers, accounts and the hot search board as JSON. There are 17 endpoints from $0.002 a call, and you need no Weibo account, app review or cookie. Errors are not charged.
+The Weibo API from DataXAPI searches Weibo posts by keyword or date and reads posts, comments, reposts, likers, accounts and the hot search board as JSON. There are 19 endpoints from $0.002 a call, and you need no Weibo account, app review or cookie. Errors are not charged.
 
 [Get a key](https://dataxapi.com/signin/?button=gh-weibo-api) ($0.10 of free trial credit, up to 50 calls here, no card) · [All endpoints](https://dataxapi.com/apis/?ref=gh-weibo-api) · [Prices](https://dataxapi.com/pricing/?ref=gh-weibo-api) · [Connect your AI in one command](#let-your-ai-use-it-one-command)
 
@@ -81,7 +81,7 @@ Fields of each item: `name`, `rank`, `heat`.
 
 Every endpoint answers in one shape: a list in `data.items` or one object in `data.item`, the next page in `page.next_cursor`, what the call cost in `meta.billing.amount`. A field the platform does not give is `null` and named in `meta.unavailable`.
 
-## All 17 endpoints
+## All 19 endpoints
 
 | Group | Endpoint | What you get | Price | ID |
 |---|---|---|---|---|
@@ -99,6 +99,8 @@ Every endpoint answers in one shape: a list in `data.items` or one object in `da
 | Accounts | [Weibo user search](https://dataxapi.com/apis/weibo/users/search/?ref=gh-weibo-api) | Get a page of Weibo users for search terms: ID, name, avatar, profile link. | $0.002 a call | `weibo.users.search` |
 | Comments | [Weibo comment replies](https://dataxapi.com/apis/weibo/comments/replies/list/?ref=gh-weibo-api) | Get a page of replies to a Weibo comment by comment ID: text, replier, likes, what it answers, time posted, IP location. | $0.002 a call | `weibo.comments.replies.list` |
 | Trends and hot lists | [Weibo hot search board](https://dataxapi.com/apis/weibo/trends/list/?ref=gh-weibo-api) | Get Weibo's current hot search list, 50 terms, with rank, heat and label (new, hot and the like). | $0.002 a call | `weibo.trends.list` |
+| Trends and hot lists | [Weibo historical hot search snapshot](https://dataxapi.com/apis/weibo/trends/snapshot/list/?ref=gh-weibo-api) | Get a Weibo chart at or before a time in the past 30 days with ranks, heat and capture time. | $0.003 a call | `weibo.trends.snapshot.list` |
+| Trends and hot lists | [Weibo daily hot search history](https://dataxapi.com/apis/weibo/trends/daily/list/?ref=gh-weibo-api) | Read daily peak heat, best rank and time on the chart for up to ten 50-row pages. | $0.004 a call | `weibo.trends.daily.list` |
 | Topics | [Weibo topic search](https://dataxapi.com/apis/weibo/topics/search/?ref=gh-weibo-api) | Search Weibo topics by terms, a page at a time: the topic's name, its page, what it is about, reads, discussions and cover. | $0.002 a call | `weibo.topics.search` |
 | AI search | [Weibo AI Search answers and videos](https://dataxapi.com/apis/weibo/ai_search/get/?ref=gh-weibo-api) | See which videos Weibo AI Search recommends alongside the answer and its sources. Options include full or mention-only screenshots. | From $0.02292, at most $0.04584 with every option | `weibo.ai_search.get` |
 | Backup versions of the endpoints above | [Weibo hot search board (backup)](https://dataxapi.com/apis/weibo/backup/trends/list/?ref=gh-weibo-api) | The backup of the Weibo hot search board, to call when the original cannot serve: the same parameters and result, at a higher price. | $0.03 a call | `weibo.backup.trends.list` |
@@ -185,4 +187,4 @@ Where an answer has a `page.next_cursor`, send it back as `cursor` with the same
 
 MIT
 
-<sub>Endpoints and prices from the DataXAPI catalog 567d45f03acc203c, price book 192; [dataxapi.com/apis](https://dataxapi.com/apis/?ref=gh-weibo-api) has the current ones.</sub>
+<sub>Endpoints and prices from the DataXAPI catalog 25282316053e765a, price book 196; [dataxapi.com/apis](https://dataxapi.com/apis/?ref=gh-weibo-api) has the current ones.</sub>

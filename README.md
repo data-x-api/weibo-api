@@ -2,7 +2,7 @@
 
 简体中文 | [English](README.en.md)
 
-用代码或 AI 取微博的公开数据：按关键词或时间段搜微博，导出评论和转发，取热搜榜、话题阅读量和任意用户的微博。17 个接口，一把 [DataXAPI](https://dataxapi.com/zh/?ref=gh-weibo-api) Key 都能调，按次付费，$0.002 起，**出错不收费**。不用登录平台账号，不用 Cookie，不开浏览器。
+用代码或 AI 取微博的公开数据：按关键词或时间段搜微博，导出评论和转发，取热搜榜、话题阅读量和任意用户的微博。19 个接口，一把 [DataXAPI](https://dataxapi.com/zh/?ref=gh-weibo-api) Key 都能调，按次付费，$0.002 起，**出错不收费**。不用登录平台账号，不用 Cookie，不开浏览器。
 
 [免费拿 Key：注册送 $0.10 试用，在这里最多 50 次，不用绑卡](https://dataxapi.com/zh/signin/?button=gh-weibo-api) · [全部接口文档](https://dataxapi.com/zh/apis/?ref=gh-weibo-api) · [一条命令接进 AI](#让-ai-直接用一条命令接好)。最低充 $10，余额不过期；支持支付宝、微信支付和银行卡。
 
@@ -87,7 +87,7 @@ print(result["meta"]["billing"]["amount"])
 
 每个接口都是同一种结构：列表在 `data.items`，单个在 `data.item`，下一页用 `page.next_cursor`，这次扣了多少在 `meta.billing.amount`，平台不给的字段为 `null` 并在 `meta.unavailable` 里写明。
 
-## 全部 17 个接口
+## 全部 19 个接口
 
 | 类别 | 接口 | 拿到什么 | 价格 | 编号 |
 |---|---|---|---|---|
@@ -100,6 +100,8 @@ print(result["meta"]["billing"]["amount"])
 | 内容 | [微博点赞用户](https://dataxapi.com/zh/apis/weibo/posts/likers/list/?ref=gh-weibo-api) | 按微博编号取最近给这条微博点赞的账号，一次约 50 个：昵称、简介、头像、是否认证和认证类型、粉丝数、关注数、微博数，资料里填的性别和地区。 | $0.002 一次 | `weibo.posts.likers.list` |
 | 内容 | [微博视频和图片下载地址](https://dataxapi.com/zh/apis/weibo/posts/media/get/?ref=gh-weibo-api) | 给一条微博的编号、链接或分享文字，返回视频的各档清晰度（到 4K 的有几档给几档，带宽高、码率、大小、是否带水印和过期时间）、封面，或者每张图片的最大尺寸地址；只对视频微博和图片微博，纯文字的按没有文件返回。地址不用带请求头，过期了再调一次即可。 | $0.002 一次 | `weibo.posts.media.get` |
 | 热榜和趋势 | [微博热搜榜](https://dataxapi.com/zh/apis/weibo/trends/list/?ref=gh-weibo-api) | 取微博当前的热搜榜，50 个词，带名次、热度和标签（新、热等）。 | $0.002 一次 | `weibo.trends.list` |
+| 热榜和趋势 | [微博热搜历史快照](https://dataxapi.com/zh/apis/weibo/trends/snapshot/list/?ref=gh-weibo-api) | 查近 30 天指定时间前最近一榜，约每 2 分钟记录一次，返回实际快照时间、榜位、热度和标签，一次最多 50 条。 | $0.003 一次 | `weibo.trends.snapshot.list` |
+| 热榜和趋势 | [微博每日热搜明细](https://dataxapi.com/zh/apis/weibo/trends/daily/list/?ref=gh-weibo-api) | 按日取热搜词、峰值、最高名次、首末上榜时间和累计在榜分钟，每页 50 条，最多 10 页。 | $0.004 一次 | `weibo.trends.daily.list` |
 | 话题 | [微博话题搜索](https://dataxapi.com/zh/apis/weibo/topics/search/?ref=gh-weibo-api) | 按搜索词取一页微博话题：话题名、话题页链接、简介、阅读数、讨论数、封面。 | $0.002 一次 | `weibo.topics.search` |
 | 账号 | [微博用户微博](https://dataxapi.com/zh/apis/weibo/users/posts/list/?ref=gh-weibo-api) | 按用户编号取一页该用户主页上的微博（原创和转发），新的在前：正文（长微博在这里是截短的）、点赞、评论、转发数、视频播放数、图片、话题、IP 属地、是否置顶。 | $0.002 一次 | `weibo.users.posts.list` |
 | 账号 | [微博用户粉丝列表](https://dataxapi.com/zh/apis/weibo/users/followers/list/?ref=gh-weibo-api) | 按用户编号取一页关注该微博用户的账号，每页 20 个：昵称、简介、头像、是否认证和认证类型、粉丝数、关注数、微博数、注册时间，资料里填的性别和地区。 | $0.002 一次 | `weibo.users.followers.list` |
@@ -201,4 +203,4 @@ DataXAPI 的 MCP 服务里有十几个微博接口：实时搜索、微博全文
 
 MIT
 
-<sub>接口和价格取自 DataXAPI 的目录 567d45f03acc203c、价格版本 192；以 [dataxapi.com/zh/apis](https://dataxapi.com/zh/apis/?ref=gh-weibo-api) 为准。</sub>
+<sub>接口和价格取自 DataXAPI 的目录 25282316053e765a、价格版本 196；以 [dataxapi.com/zh/apis](https://dataxapi.com/zh/apis/?ref=gh-weibo-api) 为准。</sub>
